@@ -1,0 +1,243 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-sans);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Brand palette — Platinum Surface Care
+     Beach water identity: sky blue + aqua, with cool silver neutrals.
+     `royal-*` is kept as the canonical class name throughout the codebase,
+     but the values map to sky-blue (hue 220) rather than navy royal-blue. */
+  --color-royal-50: oklch(0.985 0.008 220);
+  --color-royal-100: oklch(0.96 0.025 220);
+  --color-royal-200: oklch(0.91 0.05 220);
+  --color-royal-300: oklch(0.83 0.09 220);
+  --color-royal-400: oklch(0.73 0.13 220);
+  --color-royal-500: oklch(0.63 0.16 220);
+  --color-royal-600: oklch(0.55 0.17 220);
+  --color-royal-700: oklch(0.47 0.16 220);
+  --color-royal-800: oklch(0.37 0.13 220);
+  --color-royal-900: oklch(0.28 0.09 220);
+  --color-royal-950: oklch(0.19 0.06 220);
+
+  /* Aqua — cyan/teal accents for "fresh water" highlights */
+  --color-aqua-50: oklch(0.985 0.012 200);
+  --color-aqua-100: oklch(0.95 0.035 200);
+  --color-aqua-200: oklch(0.89 0.07 200);
+  --color-aqua-300: oklch(0.8 0.105 200);
+  --color-aqua-400: oklch(0.7 0.13 200);
+  --color-aqua-500: oklch(0.6 0.14 200);
+  --color-aqua-600: oklch(0.5 0.13 200);
+  --color-aqua-700: oklch(0.42 0.115 200);
+  --color-aqua-800: oklch(0.33 0.09 200);
+  --color-aqua-900: oklch(0.25 0.07 200);
+
+  /* Silver — cool neutral grays with a subtle blue cast */
+  --color-silver-50: oklch(0.99 0.003 220);
+  --color-silver-100: oklch(0.965 0.005 220);
+  --color-silver-200: oklch(0.92 0.008 220);
+  --color-silver-300: oklch(0.86 0.01 220);
+  --color-silver-400: oklch(0.78 0.012 220);
+  --color-silver-500: oklch(0.68 0.014 220);
+  --color-silver-600: oklch(0.55 0.014 220);
+  --color-silver-700: oklch(0.42 0.012 220);
+  --color-silver-800: oklch(0.3 0.012 220);
+  --color-silver-900: oklch(0.2 0.012 220);
+}
+
+:root {
+  /* Light mode — fresh "beach water" identity:
+     pale sky background, deep navy text, vibrant sky-blue primary,
+     soft aqua accents, cool silver neutrals. */
+  --background: oklch(0.985 0.01 220);
+  --foreground: oklch(0.22 0.06 220);
+
+  --card: oklch(1 0.003 220);
+  --card-foreground: oklch(0.22 0.06 220);
+
+  --popover: oklch(1 0.003 220);
+  --popover-foreground: oklch(0.22 0.06 220);
+
+  --primary: oklch(0.55 0.17 220);
+  --primary-foreground: oklch(0.99 0 0);
+
+  --secondary: oklch(0.95 0.025 220);
+  --secondary-foreground: oklch(0.28 0.09 220);
+
+  --muted: oklch(0.95 0.018 220);
+  --muted-foreground: oklch(0.5 0.04 220);
+
+  --accent: oklch(0.92 0.05 200);
+  --accent-foreground: oklch(0.4 0.115 200);
+
+  --destructive: oklch(0.58 0.23 27);
+  --border: oklch(0.88 0.025 220);
+  --input: oklch(0.9 0.02 220);
+  --ring: oklch(0.55 0.17 220);
+
+  --chart-1: oklch(0.55 0.17 220);
+  --chart-2: oklch(0.7 0.13 200);
+  --chart-3: oklch(0.78 0.012 220);
+  --chart-4: oklch(0.55 0.014 220);
+  --chart-5: oklch(0.42 0.16 220);
+
+  --radius: 0.75rem;
+
+  --sidebar: oklch(0.985 0.01 220);
+  --sidebar-foreground: oklch(0.22 0.06 220);
+  --sidebar-primary: oklch(0.55 0.17 220);
+  --sidebar-primary-foreground: oklch(0.99 0 0);
+  --sidebar-accent: oklch(0.95 0.025 220);
+  --sidebar-accent-foreground: oklch(0.28 0.09 220);
+  --sidebar-border: oklch(0.88 0.025 220);
+  --sidebar-ring: oklch(0.55 0.17 220);
+}
+
+.dark {
+  /* Dark mode — deep ocean variant of the beach palette:
+     deep sea-navy backgrounds, bright sky-blue primary, cool silver text. */
+  --background: oklch(0.14 0.04 220);
+  --foreground: oklch(0.97 0.008 220);
+
+  --card: oklch(0.19 0.045 220);
+  --card-foreground: oklch(0.97 0.008 220);
+
+  --popover: oklch(0.19 0.045 220);
+  --popover-foreground: oklch(0.97 0.008 220);
+
+  --primary: oklch(0.68 0.15 220);
+  --primary-foreground: oklch(0.13 0.04 220);
+
+  --secondary: oklch(0.24 0.05 220);
+  --secondary-foreground: oklch(0.97 0.008 220);
+
+  --muted: oklch(0.22 0.04 220);
+  --muted-foreground: oklch(0.78 0.015 220);
+
+  --accent: oklch(0.3 0.07 200);
+  --accent-foreground: oklch(0.88 0.08 200);
+
+  --destructive: oklch(0.7 0.19 22);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 16%);
+  --ring: oklch(0.68 0.15 220);
+
+  --chart-1: oklch(0.68 0.15 220);
+  --chart-2: oklch(0.78 0.12 200);
+  --chart-3: oklch(0.78 0.015 220);
+  --chart-4: oklch(0.55 0.014 220);
+  --chart-5: oklch(0.45 0.15 220);
+
+  --sidebar: oklch(0.19 0.045 220);
+  --sidebar-foreground: oklch(0.97 0.008 220);
+  --sidebar-primary: oklch(0.68 0.15 220);
+  --sidebar-primary-foreground: oklch(0.13 0.04 220);
+  --sidebar-accent: oklch(0.24 0.05 220);
+  --sidebar-accent-foreground: oklch(0.97 0.008 220);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.68 0.15 220);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+    scroll-padding-top: 6.5rem;
+    scroll-behavior: smooth;
+  }
+}
+
+/* Slow drifting gradient blobs — GPU-accelerated, prefers-reduced-motion safe */
+@keyframes drift-slow-1 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(40px, -30px, 0) scale(1.12);
+  }
+}
+@keyframes drift-slow-2 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.1);
+  }
+  50% {
+    transform: translate3d(-35px, 45px, 0) scale(1);
+  }
+}
+@keyframes drift-slow-3 {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.05);
+  }
+  50% {
+    transform: translate3d(-50px, 25px, 0) scale(1.18);
+  }
+}
+
+.animate-drift-1 {
+  animation: drift-slow-1 22s ease-in-out infinite;
+  will-change: transform;
+}
+.animate-drift-2 {
+  animation: drift-slow-2 28s ease-in-out infinite;
+  will-change: transform;
+}
+.animate-drift-3 {
+  animation: drift-slow-3 34s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-drift-1,
+  .animate-drift-2,
+  .animate-drift-3 {
+    animation: none;
+  }
+}
