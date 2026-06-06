@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platinum Pressure Wash — Door Hanger</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      padding: 40px 20px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .hanger {
+      width: 3.5in;
+      min-height: 8.5in;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ─── FRONT ─── */
+    .front .top-bar {
+      background: linear-gradient(135deg, #1e40af, #0ea5e9);
+      padding: 18px 20px 14px;
+      text-align: center;
+    }
+
+    .front .hole {
+      width: 40px;
+      height: 40px;
+      background: #e5e7eb;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+
+    .front .brand {
+      color: rgba(255,255,255,0.9);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .front .headline {
+      background: linear-gradient(135deg, #1e40af, #0ea5e9);
+      padding: 20px 20px 24px;
+      text-align: center;
+    }
+
+    .front .headline h1 {
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 900;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: -0.5px;
+    }
+
+    .front .headline h1 span {
+      color: #bae6fd;
+    }
+
+    .front .photo {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .front .offer-box {
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+      padding: 14px 20px;
+      text-align: center;
+    }
+
+    .front .offer-box p {
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+
+    .front .offer-box h2 {
+      color: #ffffff;
+      font-size: 22px;
+      font-weight: 900;
+      margin: 2px 0;
+    }
+
+    .front .offer-box small {
+      color: rgba(255,255,255,0.85);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .front .services {
+      padding: 16px 24px;
+      background: #f8faff;
+      flex: 1;
+    }
+
+    .front .services h3 {
+      color: #1e40af;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .front .services ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .front .services ul li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #1e293b;
+    }
+
+    .front .services ul li::before {
+      content: "✓";
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 18px;
+      height: 18px;
+      background: #1e40af;
+      color: white;
+      border-radius: 50%;
+      font-size: 10px;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .front .bottom-bar {
+      background: #1e40af;
+      padding: 14px 20px;
+      text-align: center;
+    }
+
+    .front .bottom-bar .phone {
+      color: #ffffff;
+      font-size: 18px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+    }
+
+    .front .bottom-bar .website {
+      color: #bae6fd;
+      font-size: 10px;
+      font-weight: 600;
+      margin-top: 3px;
+      letter-spacing: 0.5px;
+    }
+
+    .front .bottom-bar .area {
+      color: rgba(255,255,255,0.7);
+      font-size: 9px;
+      margin-top: 4px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    /* ─── BACK ─── */
+    .back .top-bar {
+      background: linear-gradient(135deg, #1e40af, #0ea5e9);
+      padding: 18px 20px 20px;
+      text-align: center;
+    }
+
+    .back .hole {
+      width: 40px;
+      height: 40px;
+      background: #e5e7eb;
+      border-radius: 50%;
+      margin: 0 auto 12px;
+      border: 3px solid rgba(255,255,255,0.3);
+    }
+
+    .back .top-bar h2 {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      line-height: 1.2;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .back .top-bar p {
+      color: #bae6fd;
+      font-size: 10px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .back .reasons {
+      padding: 20px 20px;
+      flex: 1;
+      background: #f8faff;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .reason-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      border-left: 4px solid #1e40af;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+
+    .reason-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .reason-text h4 {
+      font-size: 11px;
+      font-weight: 800;
+      color: #1e293b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .reason-text p {
+      font-size: 10px;
+      font-weight: 500;
+      color: #64748b;
+      margin-top: 2px;
+      line-height: 1.4;
+    }
+
+    .back .cta-box {
+      background: linear-gradient(135deg, #f59e0b, #f97316);
+      padding: 16px 20px;
+      text-align: center;
+    }
+
+    .back .cta-box p {
+      color: rgba(255,255,255,0.9);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .back .cta-box .phone {
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 900;
+      margin: 4px 0;
+    }
+
+    .back .cta-box small {
+      color: rgba(255,255,255,0.8);
+      font-size: 9px;
+      font-weight: 600;
+    }
+
+    .back .bottom-bar {
+      background: #1e40af;
+      padding: 12px 20px;
+      text-align: center;
+    }
+
+    .back .bottom-bar p {
+      color: rgba(255,255,255,0.8);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .back .bottom-bar .website {
+      color: #bae6fd;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .label {
+      text-align: center;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6b7280;
+      margin-bottom: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    @media print {
+      body { background: white; padding: 0; gap: 0; }
+      .label { display: none; }
+      .hanger { box-shadow: none; page-break-after: always; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FRONT -->
+  <div>
+    <p class="label">Front Side</p>
+    <div class="hanger front">
+      <div class="top-bar">
+        <div class="hole"></div>
+        <p class="brand">Platinum Pressure Wash</p>
+      </div>
+
+      <div class="headline">
+        <h1>Your Home<br/><span>Deserves</span><br/>to Shine.</h1>
+      </div>
+
+      <img class="photo" src="/pics/pic6.jpg" alt="Professional pressure washing" />
+
+      <div class="offer-box">
+        <p>⭐ Limited Time Offer</p>
+        <h2>10% OFF First Service</h2>
+        <small>Mention this flyer when you call or book online</small>
+      </div>
+
+      <div class="services">
+        <h3>What We Clean</h3>
+        <ul>
+          <li>Driveways &amp; Sidewalks</li>
+          <li>House Siding &amp; Roofs</li>
+          <li>Decks, Patios &amp; Fences</li>
+          <li>Windows &amp; Gutters</li>
+          <li>Commercial Properties</li>
+        </ul>
+      </div>
+
+      <div class="bottom-bar">
+        <p class="phone">📞 (205) 908-7466</p>
+        <p class="website">🌐 platinumpressurewash.com</p>
+        <p class="area">📍 Tuscaloosa &amp; Surrounding Areas</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- BACK -->
+  <div>
+    <p class="label">Back Side</p>
+    <div class="hanger back">
+      <div class="top-bar">
+        <div class="hole"></div>
+        <h2>Why Choose<br/>Platinum Pressure Wash?</h2>
+        <p>Tuscaloosa's trusted exterior cleaning crew</p>
+      </div>
+
+      <div class="reasons">
+        <div class="reason-item">
+          <span class="reason-icon">📍</span>
+          <div class="reason-text">
+            <h4>Locally Owned</h4>
+            <p>Tuscaloosa based and community focused — we live and work here too.</p>
+          </div>
+        </div>
+        <div class="reason-item">
+          <span class="reason-icon">🛡️</span>
+          <div class="reason-text">
+            <h4>Licensed &amp; Insured</h4>
+            <p>Your property is fully protected on every single job.</p>
+          </div>
+        </div>
+        <div class="reason-item">
+          <span class="reason-icon">🌿</span>
+          <div class="reason-text">
+            <h4>Eco-Safe Products</h4>
+            <p>Biodegradable detergents — safe for kids, pets, and your landscaping.</p>
+          </div>
+        </div>
+        <div class="reason-item">
+          <span class="reason-icon">💬</span>
+          <div class="reason-text">
+            <h4>Free Quotes</h4>
+            <p>No obligation estimates — fast response within 24 hours.</p>
+          </div>
+        </div>
+        <div class="reason-item">
+          <span class="reason-icon">⭐</span>
+          <div class="reason-text">
+            <h4>Satisfaction Guaranteed</h4>
+            <p>We don't leave until the job is done right. Period.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <p>Ready to Book? Call or Text</p>
+        <p class="phone">(205) 908-7466</p>
+        <small>We typically respond within 24 hours</small>
+      </div>
+
+      <div class="bottom-bar">
+        <p>Get your free quote online</p>
+        <p class="website">platinumpressurewash.com</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
